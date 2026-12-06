@@ -1,0 +1,11 @@
+{
+  "name": "messigician",
+  "private": true,
+  "packageManager": "pnpm@12.26.0",
+  "scripts": {
+    "dev": "pnpm --filter @repo/shared build && pnpm exec turbo run dev --filter=./apps/web --filter=./apps/api --concurrency=3"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0"
+  }
+}
