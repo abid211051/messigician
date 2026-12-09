@@ -3,7 +3,13 @@
   "private": true,
   "packageManager": "pnpm@12.26.0",
   "scripts": {
-    "dev": "pnpm --filter @repo/shared build && pnpm exec turbo run dev --filter=./apps/web --filter=./apps/api --concurrency=3"
+    "shared:build": "pnpm --filter @repo/shared build",
+    "shared:web": "pnpm --filter web add @repo/shared --workspace",
+    "shared:api": "pnpm --filter api add @repo/shared --workspace",
+    "dev": "pnpm --filter @repo/shared build && pnpm exec turbo run dev --filter=./apps/web --filter=./apps/api --concurrency=3",
+    "db:generate": "pnpm --filter ./apps/api exec drizzle-kit generate",
+    "db:migrate": "pnpm --filter ./apps/api exec drizzle-kit migrate",
+    "db:push": "pnpm --filter ./apps/api exec drizzle-kit push"
   },
   "devDependencies": {
     "turbo": "^2.0.0"

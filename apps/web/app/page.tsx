@@ -1,6 +1,6 @@
-import { ALL_PERMISSIONS } from "@repo/shared";
+import { loginSchema } from "@repo/shared";
 export default function Home() {
-  console.log(ALL_PERMISSIONS);
+  console.log(loginSchema);
 
   return <div>HI</div>;
 }
